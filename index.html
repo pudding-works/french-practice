@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法文練習第一週 — Grand Paris Express</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>body{font-family:Georgia,"Noto Serif TC",serif;max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#222;background:#fdfaf3}h1{font-size:1.6em}h2{margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.3em}img{max-width:100%}audio{width:100%;margin:12px 0}code{background:#f0ead8;padding:1px 5px;border-radius:3px}pre{background:#f6f1e2;padding:14px;overflow:auto;border-radius:6px;white-space:pre-wrap}.nav a{margin-right:14px}footer{margin-top:40px;font-size:.85em;color:#777}</style>
+</head><body>
+<p class="nav"><a href="#" onclick="load('french-practice-week-1.md');return false">第一週教材</a><a href="#" onclick="load('gemini-dialogue-cards.md');return false">Gemini 對話卡</a></p>
+<img src="grand-paris-express-map.jpg" alt="Grand Paris Express 示意圖">
+<p style="font-size:.85em;color:#777">示意圖來源：Société du Grand Paris（方向與站序示意，非比例地圖）</p>
+<audio controls src="grand-paris-dialogue-day1.mp3"></audio>
+<div id="content">載入中…</div>
+<footer>布丁工廠 Pudding Works · 法文 B2–C1 練習</footer>
+<script>
+function load(f){fetch(f).then(r=>r.text()).then(t=>{document.getElementById('content').innerHTML=marked.parse(t);window.scrollTo(0,0)})}
+load('french-practice-week-1.md');
+</script></body></html>
