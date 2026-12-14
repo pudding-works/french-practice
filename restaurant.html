@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拍門牌查餐廳</title><style>
+body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:#101826;color:#f5efe0}
+.hero{padding:28px 20px 18px;background:linear-gradient(160deg,#3a2415,#101826)}h1{margin:0;font-size:28px}.sub{opacity:.75;margin-top:6px;font-size:14px}
+.card{background:#f7f1de;color:#1c2733;border-radius:16px;margin:14px;padding:18px}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbbf9d;border-radius:10px;font-size:17px;background:#fff;margin-top:8px}
+label{font-size:13px;font-weight:700}.name{font-size:22px;font-weight:900;color:#7a3b12}
+.row{padding:6px 0;border-bottom:1px solid #e2d7b8;font-size:15px;line-height:1.6}
+.tag{display:inline-block;background:#1d4e79;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;margin-right:6px}
+#photoPreview{width:100%;border-radius:12px;display:none;margin-top:10px}small{opacity:.7}
+</style></head><body>
+<div class="hero"><h1>拍門牌查餐廳</h1><div class="sub">拍招牌或門牌，輸入店名或地址關鍵字，菜單、必點、優惠、訂位規則一次看</div></div>
+<div class="card"><label>📷 拍招牌／門牌（照片只在本機顯示）</label>
+<input type="file" accept="image/*" capture="environment" id="photo"><img id="photoPreview">
+<label>店名或地址關鍵字</label><input id="q" placeholder="例：川揚、六扇門、延平南路、南港">
+</div><div id="list"></div>
+<script>
+const DATA=[
+{name:"川揚郁坊小館",addr:"中正區延平南路163巷2號",tel:"02-2331-1117",hours:"11:00–14:00、17:00–20:30，週一公休",tags:["江浙合菜","老店"],menu:"肉絲炒干絲 200（招牌）、砂鍋獅子頭 450、豆沙鍋餅 150（據稱全台北最強）、鍋巴蝦仁 370、無錫排骨 240、川丸子 170、蔥開煨麵 110",deal:"前菜 60 不是免費，記得退掉",rule:"滿8人才能訂位，未滿現場候位；功夫菜需提前預訂"},
+{name:"六扇門小火鍋 中正福州店",addr:"中正區福州街11之2號",tel:"",hours:"11:00–23:00",tags:["平價火鍋"],menu:"170元起自助吧吃到飽（含豆花）",deal:"繼光香香雞聯名鍋 230／套餐 290",rule:"自助式"},
+{name:"一千零一夜廚房",addr:"松山區八德路四段",tel:"",hours:"限時105分鐘",tags:["波斯料理","清真友善"],menu:"波斯／中東料理吃到飽，伊朗主廚團隊",deal:"每人 888，免服務費（2026-12-01起）",rule:""},
+{name:"七堵家傳營養三明治",addr:"基隆市七堵區南興路28號",tel:"",hours:"14:30–20:30，週一四公休",tags:["傳統小吃","便宜又好"],menu:"營養三明治 40，只賣這一樣",deal:"只收現金，幾乎天天排隊",rule:""},
+{name:"老張炭烤燒餅",addr:"南港區",tel:"",hours:"週一公休",tags:["傳統餅店","南港"],menu:"胡椒餅 60、紅豆餅 15",deal:"",rule:"南港行程順路點"},
+{name:"闞記涼麵",addr:"南港區",tel:"",hours:"週日公休",tags:["傳統麵店","南港"],menu:"涼麵 50、滷肉飯 25",deal:"",rule:"南港行程早午餐"},
+{name:"騏麟素食館",addr:"信義區近台北101",tel:"",hours:"17:00–19:00，週末公休",tags:["平價吃到飽"],menu:"素食吃到飽 80",deal:"2026-12-31 熄燈",rule:"要吃趁早"},
+{name:"Ten Thousand Coffee",addr:"微風南山／微風廣場／台北京站",tel:"",hours:"",tags:["咖啡","優惠"],menu:"每日指定品項買一送一（四週年慶）",deal:"至 2026-12-20，週三濃醇巧克力可頌 BOGO",rule:"僅三家分店"}
+];
+function render(){
+ const kw=q.value.trim();
+ const hits=DATA.filter(d=>!kw||(d.name+d.addr+d.tags.join()).includes(kw));
+ list.innerHTML=hits.length?hits.map(d=>`<div class="card"><div class="name">${d.name}</div>
+ <div>${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+ <div class="row">📍 ${d.addr} ${d.tel?'・'+d.tel:''}</div>
+ ${d.hours?`<div class="row">🕐 ${d.hours}</div>`:''}
+ <div class="row">🍽 必點／菜單：${d.menu}</div>
+ ${d.deal?`<div class="row">🎁 優惠／注意：${d.deal}</div>`:''}
+ ${d.rule?`<div class="row">📌 規則：${d.rule}</div>`:''}</div>`).join('')
+ :'<div class="card">資料庫裡還沒有這家。把店名或照片傳給布丁，查好就收進來，下次拍門牌就查得到。</div>';
+}
+q.oninput=render;render();
+photo.onchange=e=>{const f=e.target.files[0];if(f){photoPreview.src=URL.createObjectURL(f);photoPreview.style.display='block'}};
+</script><div class="card"><small>資料來源：台北生活帳本＋每日優惠帳本（Nash 神之領域為餐廳參考源，布丁整理關鍵訊息）。價格與優惠以店家現場為準。</small></div>
+</body></html>
