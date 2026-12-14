@@ -12,7 +12,7 @@ label{font-size:13px;font-weight:700}.name{font-size:22px;font-weight:900;color:
 <div class="hero"><h1>拍門牌查餐廳</h1><div class="sub">拍招牌或門牌，輸入店名或地址關鍵字，菜單、必點、優惠、訂位規則一次看</div></div>
 <div class="card"><label>📷 拍招牌／門牌（照片只在本機顯示）</label>
 <input type="file" accept="image/*" capture="environment" id="photo"><img id="photoPreview">
-<label>店名或地址關鍵字</label><input id="q" placeholder="例：川揚、六扇門、延平南路、南港">
+<label>店名或地址關鍵字</label><input id="q" placeholder="例：川揚、鼎泰豐、延平南路"><button id="liveBtn" style="width:100%;padding:13px;border:0;border-radius:12px;background:#7a3b12;color:#fff;font-size:16px;font-weight:800;margin-top:12px">即時搜尋全台北餐廳（OpenStreetMap）</button><div id="live"></div>
 </div><div id="list"></div>
 <script>
 const DATA=[
@@ -38,6 +38,16 @@ function render(){
  :'<div class="card">資料庫裡還沒有這家。把店名或照片傳給布丁，查好就收進來，下次拍門牌就查得到。</div>';
 }
 q.oninput=render;render();
+liveBtn.onclick=async()=>{
+ const kw=q.value.trim(); if(!kw){live.innerHTML='<small>先輸入店名</small>';return}
+ live.innerHTML='<small>搜尋中…</small>';
+ try{
+  const u='https://nominatim.openstreetmap.org/search?format=json&limit=8&extratags=1&q='+encodeURIComponent(kw+' 台北');
+  const r=await fetch(u); const d=await r.json();
+  live.innerHTML=d.length?d.map(x=>{const t=x.extratags||{};return `<div class="row"><b>${x.name||kw}</b><br>📍 ${x.display_name}<br>${t.opening_hours?'🕐 '+t.opening_hours+'<br>':''}${t.phone?'☎ '+t.phone+'<br>':''}${t.cuisine?'🍽 '+t.cuisine+'<br>':''}${t.website?'<a href="'+t.website+'" target="_blank">官網</a>':''}</div>`}).join('')
+  :'<small>即時搜尋也找不到。把照片傳給布丁，我查好收進資料庫。</small>';
+ }catch(e){live.innerHTML='<small>即時搜尋失敗，稍後再試。</small>'}
+};
 photo.onchange=e=>{const f=e.target.files[0];if(f){photoPreview.src=URL.createObjectURL(f);photoPreview.style.display='block'}};
 </script><div class="card"><small>資料來源：台北生活帳本＋每日優惠帳本（Nash 神之領域為餐廳參考源，布丁整理關鍵訊息）。價格與優惠以店家現場為準。</small></div>
 </body></html>
