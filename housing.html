@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合理價檢驗器</title>
+<style>
+body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:#101826;color:#f5efe0}
+.hero{padding:28px 20px 18px;background:linear-gradient(160deg,#16263f,#101826)}
+h1{margin:0;font-size:28px}.sub{opacity:.75;margin-top:6px;font-size:14px}
+.card{background:#f7f1de;color:#1c2733;border-radius:16px;margin:14px;padding:18px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbbf9d;border-radius:10px;font-size:17px;background:#fff}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#1d4e79;color:#fff;font-size:18px;font-weight:800;margin-top:16px}
+.big{font-size:34px;font-weight:900;color:#1d4e79}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2d7b8;font-size:16px}
+.warn{color:#b3261e;font-weight:800}.good{color:#1e7a34;font-weight:800}
+small{opacity:.7;line-height:1.5;display:block;margin-top:10px}
+#photoPreview{width:100%;border-radius:12px;display:none;margin-top:10px}
+</style></head><body>
+<div class="hero"><h1>合理價檢驗器</h1><div class="sub">拍門牌或填數字，看價格裡多少是居住價值、多少是地段溢價</div></div>
+<div class="card">
+<label>📷 拍門牌（照片只在本機顯示，用來對照地址）</label>
+<input type="file" accept="image/*" capture="environment" id="photo">
+<img id="photoPreview">
+<label>地址／建案名</label><input id="addr" value="宏國大道城 B區（範例）">
+<label>區域（框框論門檻）</label>
+<select id="zone"><option value="77">台北市中心 77萬/坪</option><option value="58">台北市外圍 58萬/坪</option><option value="51">新北精華 51萬/坪</option><option value="33">新北外圍 33萬/坪</option></select>
+<label>坪數</label><input id="ping" type="number" value="32">
+<label>開價／成交總價（萬）</label><input id="price" type="number" value="4080">
+<label>預估月租（萬）— 不確定就用滑桿微調</label>
+<input id="rentRange" type="range" min="1" max="15" step="0.05" value="9.85">
+<input id="rent" type="number" step="0.05" value="9.85">
+<label>房貸利率 %（合理收益率＝利率×2）</label><input id="rate" type="number" step="0.01" value="2">
+<button onclick="calc()">檢驗合理價</button>
+</div>
+<div class="card" id="result"></div>
+<script>
+photo.onchange=e=>{const f=e.target.files[0];if(f){photoPreview.src=URL.createObjectURL(f);photoPreview.style.display='block'}}
+rentRange.oninput=e=>rent.value=e.target.value;
+rent.oninput=e=>rentRange.value=e.target.value;
+function calc(){
+ const p=+ping.value,pr=+price.value,r=+rent.value,rate=+rate.value,zone=+zoneEl.value;
+ const yieldRate=rate*2/100, fair=r*12/yieldRate, fairPing=fair/p, pricePing=pr/p;
+ const gap=(pr/fair-1)*100, premium=pr-fair, actualYield=r*12/pr*100;
+ result.innerHTML=`<div>租金支撐合理價</div><div class="big">${fair.toFixed(0)} 萬</div>
+ <div class="row"><span>合理單價</span><b>${fairPing.toFixed(1)} 萬/坪</b></div>
+ <div class="row"><span>開價單價</span><b>${pricePing.toFixed(1)} 萬/坪</b></div>
+ <div class="row"><span>差距</span><span class="${gap>0?'warn':'good'}">${gap>0?'高於':'低於'}合理價 ${Math.abs(gap).toFixed(0)}%</span></div>
+ <div class="row"><span>地段溢價</span><b>${premium.toFixed(0)} 萬</b></div>
+ <div class="row"><span>實際租金收益率</span><b>${actualYield.toFixed(2)}%（門檻 ${(yieldRate*100).toFixed(1)}%）</b></div>
+ <div class="row"><span>框框論門檻</span><b>${zone} 萬/坪，開價${pricePing>zone?'高於':'未達'}門檻</b></div>
+ <small>公式：合理價＝月租×12÷（房貸利率×2）。數字對照用，不下買賣判斷。地段越熱，溢價越大，這本身就是資訊。</small>`;
+}
+const zoneEl=document.getElementById('zone');calc();
+</script></body></html>
